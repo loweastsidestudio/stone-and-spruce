@@ -1,0 +1,804 @@
+
+:root {
+  --green: #213F32;
+  --cream: #F5F0E5;
+  --stone: #A8A092;
+  --earth: #B68A5A;
+  --text: #263B30;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* HEADER */
+
+.site-header {
+  height: 112px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cream);
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-family: "Libre Baskerville", serif;
+  font-size: clamp(17px, 2vw, 27px);
+  letter-spacing: -1px;
+}
+
+.brand-subtitle {
+  font-size: 10px;
+  letter-spacing: 6px;
+  margin-top: 9px;
+}
+.brand-logo {
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  height: auto;
+}
+.brand-logo {
+  pointer-events: none;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3.5vw, 60px);
+}
+
+.site-nav a {
+  font-size: 15px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.site-nav a:hover {
+  opacity: 0.6;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  min-height: min(780px, calc(100svh - 112px));
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(245,240,229,0.93) 0%,
+      rgba(245,240,229,0.73) 24%,
+      rgba(245,240,229,0.18) 48%,
+      transparent 72%
+    ),
+    url("assets/stone-spruce-hero.png");
+
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 90px 6%;
+}
+
+.hero-content {
+  max-width: 820px;
+}
+
+.hero h1 {
+  font-family: "Libre Baskerville", serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4.1vw, 65px);
+  line-height: 1.25;
+  letter-spacing: -1.5px;
+  margin: 0;
+  color: #193824;
+}
+
+.accent-line {
+  width: 88px;
+  height: 3px;
+  background: var(--green);
+  margin: 36px 0;
+}
+
+.hero p {
+  max-width: 460px;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 34px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  background: var(--green);
+  color: white;
+  padding: 20px 28px;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.primary-button:hover {
+  background: #315A46;
+  transform: translateY(-2px);
+}
+
+/* BELOW THE HERO */
+
+.intro {
+  padding: 110px 8%;
+  max-width: 1050px;
+  margin: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: #73806B;
+}
+
+h2 {
+  font-family: "Libre Baskerville", serif;
+  font-weight: 400;
+  font-size: clamp(29px, 3.5vw, 46px);
+  line-height: 1.3;
+}
+
+.intro > p:last-child,
+.placeholder-section > p:last-child {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #60685D;
+}
+
+.placeholder-section {
+  padding: 100px 8%;
+  text-align: center;
+  border-top: 1px solid #DED9CD;
+}
+
+.contact-section {
+  background: #E9E7DB;
+}
+
+.site-footer {
+  padding: 35px 6%;
+  background: var(--green);
+  color: var(--cream);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ==================================
+   OUR WORK / FEATURED PROJECTS
+================================== */
+
+.work-section {
+  background: var(--cream);
+  padding: 110px 6% 100px;
+  scroll-margin-top: 30px;
+}
+
+.work-heading {
+  max-width: 760px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.work-heading .eyebrow {
+  margin-bottom: 20px;
+}
+
+.work-heading h2 {
+  margin: 0 0 22px;
+  color: var(--green);
+}
+
+.work-intro {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #60685D;
+}
+
+/* GALLERY */
+
+.projects-gallery {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 85px;
+}
+
+.project {
+  width: 100%;
+}
+
+.project-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #E9E7DB;
+}
+
+.project-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* PROJECT CAPTIONS */
+
+.project-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  padding-top: 25px;
+}
+
+.project-category {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #73806B;
+}
+
+.project-info h3 {
+  margin: 0;
+  font-family: "Libre Baskerville", serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 400;
+  color: var(--green);
+}
+
+.project-description {
+  max-width: 420px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #60685D;
+}
+
+/* PORTFOLIO DISCLAIMER */
+
+.portfolio-disclaimer {
+  max-width: 1200px;
+  margin: 75px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #DED9CD;
+  font-size: 12px;
+  color: #777C72;
+  text-align: center;
+}
+
+/* GALLERY MOBILE LAYOUT */
+
+@media (max-width: 768px) {
+  .work-section {
+    padding: 75px 5%;
+  }
+
+  .work-heading {
+    margin-bottom: 40px;
+  }
+
+  .work-intro {
+    font-size: 15px;
+  }
+
+  .projects-gallery {
+    gap: 55px;
+  }
+
+  .project-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 20px;
+  }
+
+  .project-description {
+    font-size: 14px;
+  }
+
+  .portfolio-disclaimer {
+    margin-top: 55px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .site-header {
+    height: 85px;
+    padding: 0 5%;
+  }
+
+  .brand-logo {
+    width: 220px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .brand-subtitle {
+    font-size: 8px;
+    letter-spacing: 4px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 0;
+    padding: 12px;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background: var(--green);
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 85px;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    padding: 25px 6%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 650px;
+    padding: 80px 7%;
+    background-position: 60% center;
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(245,240,229,0.92),
+        rgba(245,240,229,0.65) 65%,
+        rgba(245,240,229,0.28)
+      ),
+      url("assets/stone-spruce-hero.png");
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 7vw, 46px);
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .intro,
+  .placeholder-section {
+    padding: 75px 7%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .primary-button,
+  .site-nav a {
+    transition: none;
+  }
+}
+
+/* OUR WORK PAGE HEADINGS */
+
+.work-page-title {
+  font-family: "Libre Baskerville", serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.3;
+  color: var(--green);
+  margin: 0 0 22px;
+}
+
+.project-info h2 {
+  font-family: "Libre Baskerville", serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--green);
+  margin: 0;
+}
+
+/* ==================================
+   SERVICES, ABOUT, CONTACT PAGES
+================================== */
+
+.inner-page {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 110px 6% 130px;
+}
+
+.inner-page > .eyebrow {
+  margin-bottom: 20px;
+}
+
+.inner-page > h1 {
+  font-family: "Libre Baskerville", serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.25;
+  color: var(--green);
+  margin: 0 0 25px;
+}
+
+.inner-page-intro {
+  max-width: 700px;
+  font-size: 18px;
+  line-height: 1.85;
+  color: #60685D;
+  margin: 0 0 65px;
+}
+
+/* SERVICES */
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 45px 65px;
+  margin-bottom: 65px;
+}
+
+.service-list article {
+  border-top: 1px solid #D7D2C7;
+  padding-top: 25px;
+}
+
+.service-list h2,
+.about-content h2,
+.contact-content h2 {
+  font-size: clamp(23px, 2.5vw, 31px);
+  color: var(--green);
+  margin: 0 0 18px;
+}
+
+.service-list p,
+.about-content p,
+.contact-content p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #60685D;
+}
+
+/* ABOUT */
+
+.about-content {
+  max-width: 760px;
+}
+
+.about-content p {
+  margin-bottom: 25px;
+}
+
+.about-content .primary-button {
+  margin-top: 20px;
+}
+
+/* CONTACT */
+
+.contact-content {
+  max-width: 760px;
+  border-top: 1px solid #D7D2C7;
+  padding-top: 35px;
+}
+
+.contact-note {
+  font-size: 13px !important;
+  color: #777C72 !important;
+  margin-top: 30px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .inner-page {
+    padding: 75px 7% 90px;
+  }
+
+  .inner-page-intro {
+    font-size: 16px;
+    margin-bottom: 45px;
+  }
+
+  .service-list {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+/* ==================================
+   CONTACT PAGE
+================================== */
+
+.contact-page {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 100px 6% 90px;
+}
+
+/* PAGE HEADING */
+
+.contact-heading {
+  max-width: 850px;
+  margin-bottom: 65px;
+}
+
+.contact-heading h1 {
+  font-family: "Libre Baskerville", serif;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--green);
+  margin: 20px 0 25px;
+}
+
+.contact-heading > p:last-child {
+  max-width: 650px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #60685D;
+}
+
+/* TWO-COLUMN LAYOUT */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 75px;
+  align-items: start;
+}
+
+/* LEFT COLUMN */
+
+.contact-details {
+  padding-top: 20px;
+}
+
+.contact-details h2 {
+  font-size: clamp(23px, 2.5vw, 30px);
+  color: var(--green);
+  margin: 0 0 20px;
+}
+
+.contact-details-intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #60685D;
+  margin-bottom: 45px;
+}
+
+.contact-detail {
+  margin-bottom: 32px;
+}
+
+.contact-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #73806B;
+  margin: 0 0 10px;
+}
+
+.contact-detail p:not(.contact-label) {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--green);
+  margin: 0;
+}
+
+.contact-detail a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-detail a:hover {
+  color: var(--earth);
+}
+
+/* RIGHT COLUMN / FORM */
+
+.estimate-form-container {
+  background: #FFFFFF;
+  padding: 45px;
+  border-radius: 5px;
+  box-shadow: 0 8px 35px rgba(33, 63, 50, 0.05);
+}
+
+.estimate-form-container h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  color: var(--green);
+  margin: 0 0 12px;
+}
+
+.form-intro {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #60685D;
+  margin: 0 0 30px;
+}
+
+/* FORM FIELDS */
+
+.form-field {
+  margin-bottom: 23px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 15px;
+  border: 1px solid #D7D2C7;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-color: var(--green);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #92978D;
+}
+
+/* SUBMIT BUTTON */
+
+.form-submit {
+  border: none;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+/* DEMO CONFIRMATION */
+
+.form-message {
+  margin-top: 22px;
+  padding: 16px 18px;
+  background: #E9EFE7;
+  border-left: 3px solid var(--green);
+  color: var(--green);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.form-message[hidden] {
+  display: none;
+}
+
+/* DISCLAIMER */
+
+.contact-demo-note {
+  margin: 75px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid #D7D2C7;
+  color: #777C72;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 768px) {
+
+  .contact-page {
+    padding: 75px 7% 70px;
+  }
+
+  .contact-heading {
+    margin-bottom: 45px;
+  }
+
+  .contact-heading > p:last-child {
+    font-size: 16px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .contact-details {
+    padding-top: 0;
+  }
+
+  .estimate-form-container {
+    padding: 28px 22px;
+  }
+
+  .contact-demo-note {
+    margin-top: 55px;
+  }
+
+}
